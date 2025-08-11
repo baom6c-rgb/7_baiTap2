@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>Chuyển đổi tiền tệ</title>
+</head>
+<body>
+<table>
+    <tr>
+        <th>Amount</th>
+        <th>From Currency</th>
+        <th>To Currency</th>
+        <th>Action</th>
+    </tr>
+    <tr>
+        <td><input id="money" type="number"></td>
+        <td>
+            <select id="from">
+                <option value="26000">VND</option>
+                <option value="1">USD</option>
+            </select>
+        </td>
+        <td>
+            <select id="to">
+                <option value="26000">VND</option>
+                <option value="1">USD</option>
+            </select>
+        </td>
+        <td><button onclick="convertCurrency()">Convert</button></td>
+    </tr>
+</table>
+<p id="result"></p>
+
+<script>
+    function convertCurrency() {
+        let amount = parseFloat(document.getElementById("money").value);
+        let fromRate = parseFloat(document.getElementById("from").value);
+        let toRate = parseFloat(document.getElementById("to").value);
+        let result = amount * (toRate / fromRate);
+
+        document.getElementById("result").innerText =
+            amount + " từ " + document.getElementById("from").options[document.getElementById("from").selectedIndex].text +
+            " = " + result.toFixed(2) + " " + document.getElementById("to").options[document.getElementById("to").selectedIndex].text;
+    }
+</script>
+</body>
+</html>
